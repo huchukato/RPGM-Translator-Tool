@@ -1159,6 +1159,11 @@ class RPGMTranslatorApp(ctk.CTk):
             temp_plugins = tmp_root / source_plugins.relative_to(src_root)
             temp_plugins.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source_plugins, temp_plugins)
+            source_forge = source_plugins.parent / "plugins" / "forge.js"
+            if source_forge.is_file():
+                temp_forge = tmp_root / source_forge.relative_to(src_root)
+                temp_forge.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_forge, temp_forge)
             patch_data_files(tmp_root, self.items)
             splash = install_splash(tmp_root)
             self.log(f"Splash {splash['action']} for export.")

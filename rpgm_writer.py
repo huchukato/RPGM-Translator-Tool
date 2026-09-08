@@ -410,6 +410,7 @@ def export_patch(
     source_www_dir = root / "www" if (root / "www").is_dir() else root
     patch_www_dir = patch_dir.parent
     source_plugins_js = source_www_dir / "js" / "plugins.js"
+    source_forge_plugin = source_www_dir / "js" / "plugins" / "forge.js"
     source_splash_plugin = source_www_dir / "js" / "plugins" / "rpgm_translator_splash.js"
     source_splash_image = source_www_dir / "img" / "pictures" / "splash.png_"
     if not source_splash_image.is_file():
@@ -418,6 +419,10 @@ def export_patch(
         target_plugins_js = patch_www_dir / "js" / "plugins.js"
         target_plugins_js.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_plugins_js, target_plugins_js)
+    if source_forge_plugin.is_file():
+        target_forge_plugin = patch_www_dir / "js" / "plugins" / source_forge_plugin.name
+        target_forge_plugin.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source_forge_plugin, target_forge_plugin)
     if source_splash_plugin.is_file():
         target_splash_plugin = patch_www_dir / "js" / "plugins" / source_splash_plugin.name
         target_splash_plugin.parent.mkdir(parents=True, exist_ok=True)

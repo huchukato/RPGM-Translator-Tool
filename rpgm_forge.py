@@ -91,8 +91,9 @@ def install_forge(game_root: Path, forge_js_path: Path, key: str = "1") -> dict:
     forge_content = forge_js_path.read_text(encoding="utf-8")
     patched_content = patch_keybind(forge_content, key)
 
-    # Scrive forge.js nella cartella plugins
-    target_forge_js = plugins_dir / "forge.js"
+    target_plugins_dir = plugins_dir / "plugins"
+    target_plugins_dir.mkdir(parents=True, exist_ok=True)
+    target_forge_js = target_plugins_dir / "forge.js"
     target_forge_js.write_text(patched_content, encoding="utf-8")
 
     # Backup e modifica plugins.js

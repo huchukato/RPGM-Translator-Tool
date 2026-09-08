@@ -1,4 +1,5 @@
 {
+  "source_lang": "Auto",
   "target_lang": "Italian",
   "backend": "google_turbo",
   "translation_profile": "Fast",
