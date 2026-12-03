@@ -4,6 +4,12 @@
 
 ---
 
+## [1.1.2]
+
+### Fixed
+
+- Default translation backend is now Google Turbo (Bing Turbo was unreliable).
+
 ## [1.1.1]
 
 ### Added

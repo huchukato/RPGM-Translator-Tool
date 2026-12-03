@@ -181,7 +181,7 @@ UI_TEXTS = {
 DEFAULT_SETTINGS: dict[str, Any] = {
     "source_lang": "Auto",
     "target_lang": "Italian",
-    "backend": "bing_ultra",
+    "backend": "google_turbo",
     "translation_profile": "Balanced",
     "preserve_names": False,
     "openrouter_api_key": "",

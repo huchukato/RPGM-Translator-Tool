@@ -86,7 +86,7 @@ LANG_NAMES = {
 
 @dataclass
 class TranslatorConfig:
-    backend: Literal["google", "google_turbo", "bing", "bing_turbo", "bing_ultra", "openrouter", "llama"] = "bing_ultra"
+    backend: Literal["google", "google_turbo", "bing", "bing_turbo", "bing_ultra", "openrouter", "llama"] = "google_turbo"
     source_lang: str = "en"
     target_lang: str = "it"
     libre_endpoint: str = "http://localhost:5000"
