@@ -43,7 +43,7 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then SEP=";"; fi
           ARGS=(
             --noconfirm --clean --windowed
-            --name "RPGM-Translator"
+            --name "RPGM Translator"
             --add-data "img${SEP}img"
             --add-data "forge.js${SEP}."
             --collect-all customtkinter
@@ -62,9 +62,9 @@ jobs:
         run: |
           STAGING="build/dmg_staging"
           mkdir -p "$STAGING"
-          cp -R "dist/RPGM-Translator.app" "$STAGING/"
+          cp -R "dist/RPGM Translator.app" "$STAGING/"
           ln -sf /Applications "$STAGING/Applications"
-          hdiutil create -volname "RPGM-Translator v${{ steps.ver.outputs.version }}" \
+          hdiutil create -volname "RPGM Translator v${{ steps.ver.outputs.version }}" \
             -srcfolder "$STAGING" -ov -format UDZO \
             "dist/RPGM-Translator-v${{ steps.ver.outputs.version }}-macOS.dmg"
 
@@ -72,13 +72,13 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          powershell -Command "Compress-Archive -Path 'dist/RPGM-Translator' -DestinationPath 'dist/RPGM-Translator-v${{ steps.ver.outputs.version }}-Windows.zip' -Force"
+          powershell -Command "Compress-Archive -Path 'dist/RPGM Translator' -DestinationPath 'dist/RPGM-Translator-v${{ steps.ver.outputs.version }}-Windows.zip' -Force"
 
       - name: Package Linux TAR.GZ
         if: runner.os == 'Linux'
         shell: bash
         run: |
-          tar -czf "dist/RPGM-Translator-v${{ steps.ver.outputs.version }}-Linux.tar.gz" -C dist RPGM-Translator
+          tar -czf "dist/RPGM-Translator-v${{ steps.ver.outputs.version }}-Linux.tar.gz" -C dist "RPGM Translator"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
