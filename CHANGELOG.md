@@ -4,6 +4,13 @@
 
 ---
 
+## [1.1.1]
+
+### Added
+
+- Native packages for macOS (DMG), Windows (ZIP) and Linux (TAR.GZ) — no Python installation required.
+- Automated releases via GitHub Actions.
+
 ## [1.1.0]
 
 - 🆕 **Edited filter** — show only strings that have been manually edited and saved in `manual_edits.json`.
