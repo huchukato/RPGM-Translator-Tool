@@ -1,6 +1,6 @@
 # 🎮 RPGM-Translator
 
-![RPGM-Translator Logo](img/logo_512.png)
+![RPGM-Translator](img/banner.jpeg)
 
 ![Python](https://img.shields.io/badge/python-3.9+-06b6d4.svg)
 ![Version](https://img.shields.io/badge/version-1.1.0-10b981.svg)
